@@ -4,15 +4,17 @@
 Title
 ========
 
-.. makes:: amount of portions or whatever indicates the quantity of output
+.. multiply::
+
+.. makes:: :amnt:`n` of portions or whatever indicates the quantity of output
 
 ..
    If you have a single set of ingredients:
 
 .. ingredients::
 
-   - ingr1
-   - ingr2 ...
+   - :amnt:`n g` ingr1
+   - :amnt:`m g` ingr2 ...
 
 ..
    If you have multiple sets of ingredients:
@@ -21,13 +23,13 @@ Title
 
    Part 1:
 
-   - ingr1
-   - ingr2 ...
+   - :amnt:`n g` ingr1
+   - :amnt:`m g` ingr2 ...
 
    Part 2:
 
-   - ingr1
-   - ingr2 ...
+   - :amnt:`n g` ingr1
+   - :amnt:`m g` ingr2 ...
 
 ..
    How to make the stuff. Mandatory.
