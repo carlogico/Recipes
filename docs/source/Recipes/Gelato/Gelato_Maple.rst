@@ -8,7 +8,7 @@ Maple ice cream
 
    - 1 cup maple syrup
    - 1.5 cups milk
-   - 21.5 cups cream
+   - 2.5 cups cream
    - 2 egg yolks
 
 .. procedure::
