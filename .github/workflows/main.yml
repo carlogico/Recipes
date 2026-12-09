@@ -28,7 +28,7 @@ jobs:
     - name: Shrink images for publishing
       env:
         IMAGE_MAX_PX: 2000
-        IMAGE_QUALITY: 82
+        IMAGE_QUALITY: 72
       run: |
         echo "before: $(du -sh docs/source/Images | cut -f1)"
         mogrify -resize "${IMAGE_MAX_PX}x${IMAGE_MAX_PX}>" -quality "$IMAGE_QUALITY" docs/source/Images/*
