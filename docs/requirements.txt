@@ -1,5 +1,1 @@
-# requests
-requests
-
-#insipid-sphinx-theme
 insipid-sphinx-theme

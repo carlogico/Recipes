@@ -15,7 +15,6 @@ Entrees
    Tomato*
    Fish*
    Chicken*
-   Beef*
    Pork*
    Lamb*
    Pie*
