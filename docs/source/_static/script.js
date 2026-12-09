@@ -1,17 +1,22 @@
-function storeAndParseOriginal(section, match, parseFunction) {
-    if (!section.dataset.original) {
-        section.dataset.original = parseFunction(match); // Store the original value
-    }
-    return section.dataset.original
+// Mixed fraction ("1 1/2"), fraction ("3/4"), or whole/decimal number ("1.5").
+const AMOUNT = /\b(\d+)\s+(\d+)\/(\d+)|\b(\d+)\/(\d+)|\b\d+(?:\.\d+)?/g;
+
+function parseAmount(match, whole, num, den, fracNum, fracDen) {
+    if (whole) return parseFloat(whole) + num / den;
+    if (fracNum) return fracNum / fracDen;
+    return parseFloat(match);
 }
-function multiplyAndFormatResult(val, multiplier) {
-    const result = val * multiplier;
-    return Number.isInteger(result) ? result : result.toFixed(2);
+
+function formatAmount(val) {
+    return Number.isInteger(val) ? val : val.toFixed(2);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     const multiplyButton = document.getElementById('multiply-btn');
-    const resetButton = document.getElementById('reset-btn');
+    if (!multiplyButton) return; // page has no multiplier
+
+    const amounts = document.querySelectorAll('.amnt');
+    amounts.forEach((span) => { span.dataset.originalText = span.textContent; });
 
     multiplyButton.addEventListener('click', () => {
         const multiplier = parseFloat(document.getElementById('multiplier').value);
@@ -19,46 +24,13 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Please enter a valid multiplier');
             return;
         }
-
-        const amounts = document.querySelectorAll('.amnt'); // Select all elements with the class 'amnt'
-        amounts.forEach((section) => {
-            let text = section.innerHTML;
-            if (!section.dataset.originalText) {
-                section.dataset.originalText = text; // Store the original text
-            }
-            // Handle mixed fractions
-            if (/\b\d+\s+\d+\/\d+/.test(text)) {
-                text = text.replace(/\b(\d+)\s+(\d+)\/(\d+)/g, (_, whole, num, den) => {
-                    const result = storeAndParseOriginal(section, {whole, num, den}, (val) => parseFloat(val.whole) + val.num / val.den);
-                    return multiplyAndFormatResult(result, multiplier);
-                });
-            }
-            // Handle fractions
-            else if (/\b\d+\/\d+/.test(text)) {
-                text = text.replace(/\b(\d+)\/(\d+)/g, (_, num, den) => {
-                    const result = storeAndParseOriginal(section, {num, den}, (val) => val.num / val.den);
-                    return multiplyAndFormatResult(result, multiplier);
-                });
-            }
-            // Handle whole numbers and decimals
-            else if (/\b\d+(\.\d+)?/.test(text)) {
-                text = text.replace(/\b\d+(\.\d+)?/g, (match) => {
-                    const result = storeAndParseOriginal(section, match, (val) => parseFloat(val));
-                    return multiplyAndFormatResult(result, multiplier)
-                });
-            }
-            // Update the HTML with the modified text
-            section.innerHTML = text;
+        amounts.forEach((span) => {
+            span.textContent = span.dataset.originalText.replace(
+                AMOUNT, (...m) => formatAmount(parseAmount(...m) * multiplier));
         });
     });
 
-    resetButton.addEventListener('click', () => {
-        const amounts = document.querySelectorAll('.amnt'); // Select all elements with the class 'amnt'
-        amounts.forEach((section) => {
-            if (section.dataset.originalText) {
-                section.innerHTML = section.dataset.originalText;
-                return section.dataset.original;
-            }
-        });
+    document.getElementById('reset-btn').addEventListener('click', () => {
+        amounts.forEach((span) => { span.textContent = span.dataset.originalText; });
     });
 });

@@ -36,13 +36,7 @@ footer a{
     border-radius: 4px !important;
 }
 
-.tip {
-    color: #444444 !important;
-    background-color: mintcream !important;
-    border-radius: 4px !important;
-}
-
-.ingredients {
+.ingredients, .tools {
     color: #444444 !important;
     font-weight: bold;
     background-color: white !important;
@@ -53,34 +47,16 @@ footer a{
     padding-left: 12px !important;
 }
 
-.ingredients > ul {
-    font-style: italic !important;
-    font-weight: normal;
-}
-
-.ingredients > .admonition-title {
-    font-size: 22px !important;
-    color: inherit !important;
-    background-color: inherit !important;
-}
-
 .tools {
-    color: #444444 !important;
-    font-weight: bold;
-    background-color: white !important;
     border-color: rgb(222, 240, 255) !important;
-    border-style: solid !important;
-    border-width: 0px 0px 0px 4px !important;
-    padding: 0px !important;
-    padding-left: 12px !important;
 }
 
-.tools > ul {
+.ingredients > ul, .tools > ul {
     font-style: italic !important;
     font-weight: normal;
 }
 
-.tools > .admonition-title {
+.ingredients > .admonition-title, .tools > .admonition-title {
     font-size: 22px !important;
     color: inherit !important;
     background-color: inherit !important;
@@ -155,10 +131,8 @@ input[type=number] {
     appearance: none;
     background-color: #fff;
     border: 1px solid #dbdbdb;
-    border-radius: .375em;
     box-shadow: none;
-    padding:5px;
-    -webkit-border-radius: 5px;
+    padding: 5px;
     border-radius: 5px;
     width: 4em;
     max-width: 8em;
@@ -166,20 +140,7 @@ input[type=number] {
 }
 
 input[type=number]:focus {
-    border-color: #485fc7;
-    outline: 0;
-}
-
-input[type=number]:focus {
     border-color: #4a4a4a;
     outline: 0;
 }
 
-input[type=submit] {
-    padding:5px 15px;
-    background:#ccc;
-    border:0 none;
-    cursor:pointer;
-    -webkit-border-radius: 5px;
-    border-radius: 5px;
-}
