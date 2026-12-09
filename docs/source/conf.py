@@ -5,6 +5,7 @@ from docutils import nodes
 from docutils.parsers.rst import Directive
 from docutils.parsers.rst.directives.admonitions import BaseAdmonition
 from docutils.parsers.rst.roles import set_classes
+from sphinx.transforms.post_transforms import SphinxPostTransform
 
 # -- Project information -----------------------------------------------------
 
@@ -14,6 +15,7 @@ author = 'Carlo Giacometti'
 
 # The full version, including alpha/beta/rc tags
 release = '0.0.1'
+version = release
 
 
 # -- General configuration ---------------------------------------------------
@@ -50,6 +52,18 @@ html_static_path = ['_static']
 
 
 # -- Recipe directives -------------------------------------------------------
+
+class UnboxUntitledAdmonitions(SphinxPostTransform):
+    """LaTeX draws an untitled admonition (procedure) with an empty title
+    bar; render its contents as plain text instead, as HTML does."""
+    default_priority = 200
+    builders = ('latex',)
+
+    def run(self):
+        for node in list(self.document.findall(nodes.admonition)):
+            if not any(isinstance(child, nodes.title) for child in node.children):
+                node.replace_self(node.children)
+
 
 def recipe_box(css_class, title=None, takes_argument=False, needs_content=True):
     """Make an admonition directive with a fixed CSS class.
@@ -99,6 +113,7 @@ class Multiply(Directive):
 
 def setup(app):
     app.add_css_file("styles.css")
+    app.add_post_transform(UnboxUntitledAdmonitions)
     app.add_directive('ingredients', recipe_box('ingredients', 'Ingredients'))
     app.add_directive('tools', recipe_box('tools', 'Tools'))
     app.add_directive('procedure', recipe_box('procedure'))
@@ -113,6 +128,7 @@ def setup(app):
 latex_engine = 'pdflatex'
 latex_elements = {
     'papersize': 'a4paper',
+    'extraclassoptions': 'openany',
     'releasename': " ",
     'fontpkg': '\\usepackage{amsmath,amsfonts,amssymb,amsthm}',
     'figure_align': 'htbp',
@@ -144,7 +160,6 @@ latex_elements = {
         \renewcommand{\headrulewidth}{0.5pt}
         \renewcommand{\footrulewidth}{0.5pt}
 
-        \RequirePackage{tocbibind} %%% comment this to remove page number for following
         \addto\captionsenglish{\renewcommand{\contentsname}{Table of contents}}
 
         %%reduce spacing for itemize
