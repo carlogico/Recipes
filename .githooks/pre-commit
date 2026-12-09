@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Strip metadata (EXIF, GPS, XMP, ...) from staged images before they are
+# committed, keeping only the orientation tag so photos don't turn sideways.
+# Enable once per clone with:  git config core.hooksPath .githooks
+set -euo pipefail
+
+images=()
+while IFS= read -r -d '' f; do
+    if printf '%s' "$f" | grep -qiE '\.(jpe?g|png|heic|tiff?|webp)$'; then
+        images+=("$f")
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+[ ${#images[@]} -eq 0 ] && exit 0
+
+if ! command -v exiftool >/dev/null; then
+    echo "pre-commit: exiftool is needed to strip image metadata." >&2
+    echo "  macOS: brew install exiftool   Debian/Ubuntu: apt install libimage-exiftool-perl" >&2
+    exit 1
+fi
+
+for f in "${images[@]}"; do
+    exiftool -q -q -overwrite_original -all= -tagsfromfile @ -Orientation "$f"
+    git add -- "$f"
+    echo "pre-commit: stripped metadata from $f"
+done
