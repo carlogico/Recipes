@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Strip metadata (EXIF, GPS, XMP, ...) from staged images before they are
-# committed, keeping only the orientation tag so photos don't turn sideways.
+# committed. Keeps the orientation tag (so photos don't turn sideways) and
+# the ICC colour profile (iPhone photos are Display P3; dropping it dulls them).
 # Enable once per clone with:  git config core.hooksPath .githooks
 set -euo pipefail
 
@@ -20,7 +21,7 @@ if ! command -v exiftool >/dev/null; then
 fi
 
 for f in "${images[@]}"; do
-    exiftool -q -q -overwrite_original -all= -tagsfromfile @ -Orientation "$f"
+    exiftool -q -q -overwrite_original -all= --icc_profile:all -tagsfromfile @ -Orientation "$f"
     git add -- "$f"
     echo "pre-commit: stripped metadata from $f"
 done

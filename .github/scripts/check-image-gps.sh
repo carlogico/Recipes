@@ -10,7 +10,7 @@ found=$(exiftool -q -q -r -i SYMLINKS \
 
 if [ -n "$found" ]; then
     while IFS= read -r f; do
-        echo "::error file=$f::$f contains GPS location data. Strip it with: exiftool -all= -tagsfromfile @ -Orientation \"$f\" (or enable the pre-commit hook: git config core.hooksPath .githooks)"
+        echo "::error file=$f::$f contains GPS location data. Strip it with: exiftool -all= --icc_profile:all -tagsfromfile @ -Orientation \"$f\" (or enable the pre-commit hook: git config core.hooksPath .githooks)"
     done <<< "$found"
     exit 1
 fi
